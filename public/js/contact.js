@@ -6,7 +6,7 @@ export function buildContactForm(ctx) {
   const cats = ctx.site.settings.contact.categories;
   const email = ctx.site.settings.contact.email;
   const shownAt = Date.now();
-  if (ctx.offline) return h("div", {}, h("h3", {}, "Send a message"), h("p", { class: "muted" }, "The contact form needs the live server, which is offline right now."),
+  if (ctx.offline) return h("div", {}, h("h3", {}, "Send a message"), h("p", { class: "muted" }, "This portfolio does not store messages. Email me directly and your mail app will open."),
     email ? h("a", { class: "btn primary", href: `mailto:${email}` }, "Email me directly", icon("mail", 18)) : null);
 
   const f = (id, label, el, hint) => h("div", { class: "field" }, h("label", { for: id }, label, h("span", { class: "req", "aria-hidden": "true" }, " *")), el, h("div", { class: "err", id: `${id}-err`, role: "alert" }));

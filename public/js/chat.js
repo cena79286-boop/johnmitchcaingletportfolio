@@ -6,6 +6,7 @@ import { safeHref, speechLang, speechSupport, trimHistory } from "./util.js";
 const KEY = "pf_chat_history";
 
 export async function initChat(host, ctx) {
+  if (ctx.offline) return;
   let cfg;
   try { cfg = await getChatConfig(); } catch { return; }
   if (!cfg.enabled || ctx.offline) return;

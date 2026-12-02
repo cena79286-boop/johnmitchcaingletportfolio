@@ -1,4 +1,4 @@
-"""Static checks that guard the Vercel deployment contract (entrypoint, routing, dependencies, no stray static index)."""
+"""Static checks for the local backend and database-free Vercel deployment."""
 
 import ast
 import json
@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def test_app_main_exposes_a_top_level_fastapi_instance_for_vercel():
+def test_optional_backend_exposes_a_top_level_fastapi_instance():
     tree = ast.parse((ROOT / "app" / "main.py").read_text())
     assigns = [n for n in tree.body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "app" for t in n.targets)]
     assert assigns, "app/main.py must assign a module-level variable named `app`"
@@ -27,29 +27,28 @@ def test_imported_app_is_a_fastapi_instance_with_all_routes():
     assert {"/api/v1/public/site", "/api/v1/public/contact", "/api/v1/public/chat", "/api/v1/admin/auth/login", "/api/v1/admin/projects"} <= paths
 
 
-def test_entrypoint_is_pinned_and_not_a_test_module():
+def test_optional_backend_entrypoint_is_pinned_and_not_a_test_module():
     cfg = tomllib.loads((ROOT / "pyproject.toml").read_text())
     assert cfg["tool"]["vercel"]["entrypoint"] == "app.main:app"
     assert "conftest" not in json.dumps(cfg["tool"]) and "conftest" not in (ROOT / "vercel.json").read_text()
 
 
-def test_vercel_json_is_valid_and_keeps_what_the_function_needs():
+def test_vercel_json_targets_the_static_site():
     cfg = json.loads((ROOT / "vercel.json").read_text())
-    assert "app/main.py" in cfg["functions"] and (ROOT / "app/main.py").exists()
-    exclude = cfg["functions"]["app/main.py"]["excludeFiles"]
-    for needed in ("app/", "admin/", "public/"):
-        assert needed not in exclude, f"{needed} must stay in the function bundle"
-    assert "rewrites" not in cfg and "routes" not in cfg, "no custom routing: FastAPI handles /admin, /api, /media, /robots.txt, /sitemap.xml"
-    assert "outputDirectory" not in cfg and "buildCommand" not in cfg
+    assert cfg["outputDirectory"] == "public"
+    assert "functions" not in cfg
+    static_cfg = json.loads((ROOT / "public" / "vercel.json").read_text())
+    assert static_cfg["outputDirectory"] == "."
+    assert "staticOnly: true" in (ROOT / "public" / "config.js").read_text()
+    assert (ROOT / "public" / "index.html").is_file()
+    assert (ROOT / "public" / "data" / "site.json").is_file()
 
 
-def test_no_static_index_shadows_the_function_route():
-    # A file public/index.html would be served by the CDN at "/" and bypass SEO injection + security headers.
-    assert not (ROOT / "public" / "index.html").exists() and (ROOT / "app" / "templates" / "index.html").exists()
-
-
-def test_old_static_deploy_artifacts_are_gone():
-    assert not (ROOT / "vercel-site").exists() and not (ROOT / "scripts" / "export_static.py").exists() and not (ROOT / "public" / "data").exists()
+def test_static_snapshot_contains_public_portfolio_content_only():
+    site = json.loads((ROOT / "public" / "data" / "site.json").read_text())
+    assert site["settings"]["hero"]["name"] == "John Mitch B. Cainglet"
+    assert site["projects"] and all(project.get("published", True) for project in site["projects"])
+    assert site["settings"]["contact"]["email"]
 
 
 def test_requirements_txt_matches_pyproject_dependencies():

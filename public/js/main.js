@@ -1,7 +1,7 @@
 import { h, icon, clear } from "./dom.js";
 import { API_BASE, getSite, mediaUrl } from "./api.js";
-import { parseRoute, safeHref } from "./util.js";
-import { homePage, projectPage, projectsPage } from "./pages.js";
+import { parseRoute, safeHref } from "./util.js?v=static-portfolio-v2";
+import { homePage, projectPage, projectsPage } from "./pages.js?v=static-portfolio-v2";
 import { initCardEffects, initMagnetic, initReveal, motionOn, typeRoles } from "./effects.js";
 import { offlineNotice } from "./components.js";
 import { initChat } from "./chat.js";
@@ -50,9 +50,12 @@ function buildShell(st) {
   const footer = h("footer", { class: "footer" }, h("div", { class: "wrap" },
     h("div", {}, h("a", { class: "logo", href: "#/" }, h("i", {}, "//"), st.hero.name), h("p", { class: "muted", style: null }, st.footer.tagline)),
     h("div", {}, h("h4", {}, "Navigate"), h("ul", {}, NAV.map(([id, label]) => h("li", {}, h("a", { href: `#/${id}` }, label))), h("li", {}, h("a", { href: "#/projects" }, "All projects")))),
-    h("div", {}, h("h4", {}, "Elsewhere"), h("ul", {}, soc, st.contact.email ? h("li", {}, h("a", { href: `mailto:${st.contact.email}` }, "Email")) : null, h("li", {}, h("a", { href: "#/contact" }, "Contact form")))),
-    h("div", { class: "copy" }, h("span", {}, `© ${new Date().getFullYear()} ${st.hero.name}. All rights reserved.`), h("span", { class: "mono" }, "Built with FastAPI · three.js"))));
-  clear(app).append(h("a", { class: "skip", href: "#main" }, "Skip to content"), ctx.offline && !ctx.staticOnly ? offlineNotice() : null, headerEl, mainEl, footer);
+    h("div", {}, h("h4", {}, "Elsewhere"), h("ul", {}, soc, st.contact.email ? h("li", {}, h("a", { href: `mailto:${st.contact.email}` }, "Email")) : null, h("li", {}, h("a", { href: "#/contact" }, "Contact")))),
+    h("div", { class: "copy" }, h("span", {}, `© ${new Date().getFullYear()} ${st.hero.name}. All rights reserved.`), h("span", { class: "mono" }, "Built with HTML · CSS · JavaScript"))));
+  const shell = [h("a", { class: "skip", href: "#main" }, "Skip to content")];
+  if (ctx.offline && !ctx.staticOnly) shell.push(offlineNotice());
+  shell.push(headerEl, mainEl, footer);
+  clear(app).append(...shell);
 }
 
 // ---------- routing ----------

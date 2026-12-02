@@ -2,7 +2,7 @@
 export const hashString = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
 
 export const CATEGORY_LABELS = {
-  "agentic-ai": "Agentic AI", "machine-learning": "Machine Learning", "deep-learning": "Deep Learning", "nlp-rag": "NLP & RAG",
+  web: "Web", "agentic-ai": "Agentic AI", "machine-learning": "Machine Learning", "deep-learning": "Deep Learning", "nlp-rag": "NLP & RAG",
   "computer-vision": "Computer Vision", "data-science": "Data Science", "backend-apis": "Backend & APIs",
 };
 export const STATUS_LABELS = { "in-development": "In development", "local-build": "Local build", completed: "Completed", deployed: "Deployed", archived: "Archived" };

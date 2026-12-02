@@ -1,5 +1,5 @@
 import { h, s, icon } from "./dom.js";
-import { CATEGORY_LABELS, STATUS_LABELS, formatPeriod, hashString, safeHref } from "./util.js";
+import { CATEGORY_LABELS, STATUS_LABELS, formatPeriod, hashString, safeHref } from "./util.js?v=static-portfolio-v2";
 import { mediaUrl } from "./api.js";
 
 export function sectionHead(no, title, lead) {

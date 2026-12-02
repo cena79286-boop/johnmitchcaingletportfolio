@@ -1,7 +1,7 @@
 import { h, icon, clear } from "./dom.js";
 import { getProject, mediaUrl } from "./api.js";
-import { CATEGORY_LABELS, STATUS_LABELS, filterProjects, projectCategories, safeHref } from "./util.js";
-import { linkBtn, projectCard, projectCover, sectionHead, timelineItem } from "./components.js";
+import { CATEGORY_LABELS, STATUS_LABELS, filterProjects, projectCategories, safeHref } from "./util.js?v=static-portfolio-v2";
+import { linkBtn, projectCard, projectCover, sectionHead, timelineItem } from "./components.js?v=static-portfolio-v2";
 import { buildContactForm } from "./contact.js";
 import { countUp, onceVisible } from "./effects.js";
 
@@ -47,7 +47,7 @@ export function homePage(ctx) {
   const skillsEl = on(sec, "skills") && Object.keys(skills).length ? h("section", { class: "sec", id: "skills" }, h("div", { class: "wrap" }, sectionHead("02", "Skills", "Grouped by what I actually build with — no made-up percentages."),
     h("div", { class: "grid g3" }, Object.entries(skills).map(([cat, names]) => h("div", { class: "tilt reveal" }, h("div", { class: "card skill-card" }, h("h3", { class: "pop2" }, cat), h("div", { class: "tags pop2" }, names.map((n) => h("span", { class: "chip" }, n))))))))) : null;
 
-  const projEl = on(sec, "projects") ? h("section", { class: "sec", id: "featured" }, h("div", { class: "wrap" }, sectionHead("03", "Featured projects", "Agentic AI systems built milestone by milestone — architecture first, then a working application."),
+  const projEl = on(sec, "projects") ? h("section", { class: "sec", id: "featured" }, h("div", { class: "wrap" }, sectionHead("03", "Featured projects", "Selected web development and interface projects."),
     showcase.length ? h("div", { class: `projects ${st.design.project_layout === "list" ? "list" : ""}` }, showcase.map((p) => projectCard(p, { tilt: st.design.tilt_cards })))
       : h("div", { class: "empty" }, "Projects will appear here once published."),
     projects.length > showcase.length || projects.length ? h("p", { class: "reveal", style: null }, h("a", { class: "btn", href: "#/projects" }, `All ${projects.length} projects`, icon("arrow", 18))) : null)) : null;
@@ -109,8 +109,11 @@ export async function projectPage(ctx, slug) {
   const el = h("div", { class: "page" }, h("section", { class: "sec detail-head" }, wrap));
   wrap.append(h("a", { class: "back", href: "#/projects" }, icon("arrow", 18), "All projects"), h("div", { class: "skeleton" }));
   let p; let notFound = false;
-  try { p = await getProject(slug); }
-  catch (e) { if (e.status === 404) notFound = true; else p = ctx.site.projects.find((x) => x.slug === slug); }   // offline: fall back to the summary we already have
+  if (ctx.offline) p = ctx.site.projects.find((x) => x.slug === slug);
+  else {
+    try { p = await getProject(slug); }
+    catch (e) { if (e.status === 404) notFound = true; else p = ctx.site.projects.find((x) => x.slug === slug); }
+  }
   clear(wrap).append(h("a", { class: "back", href: "#/projects" }, icon("arrow", 18), "All projects"));
   if (!p || notFound) { wrap.append(h("div", { class: "empty" }, "This project could not be found. It may be unpublished."), h("p", {}, h("a", { class: "btn", href: "#/projects" }, "Back to projects"))); return { el, title: "Project not found" }; }
   const idx = ctx.site.projects.findIndex((x) => x.slug === p.slug); const prev = ctx.site.projects[idx - 1], next = ctx.site.projects[idx + 1];

@@ -1,0 +1,274 @@
+{
+  "settings": {
+    "hero": {
+      "eyebrow": "// Portfolio",
+      "name": "John Mitch B. Cainglet",
+      "roles": [
+        "Information Technology Student",
+        "Front-End Designer",
+        "Back-End Coder"
+      ],
+      "headline": "I design practical interfaces and build dependable web systems.",
+      "intro": "Reliable and responsible IT student seeking an OJT opportunity to apply technical knowledge, enhance IT skills, solve technical problems and gain hands-on industry experience.",
+      "primary_cta_label": "View selected work",
+      "facts": [
+        {
+          "label": "location",
+          "value": "Lagonglong, Mis. Or."
+        },
+        {
+          "label": "focus",
+          "value": "Web development"
+        },
+        {
+          "label": "stack",
+          "value": "HTML / CSS / JS"
+        },
+        {
+          "label": "status",
+          "value": "Available for OJT"
+        }
+      ],
+      "profile_image_id": null,
+      "profile_image_url": null
+    },
+    "about": {
+      "paragraphs": [
+        "I'm an Information Technology student based in Lagonglong, Misamis Oriental. I enjoy turning ideas into clear, usable interfaces and practical database-backed applications.",
+        "My experience includes front-end design, back-end coding, basic troubleshooting and database management. I am dependable, responsible and eager to contribute while learning in a real work environment."
+      ],
+      "highlights": [
+        {
+          "title": "Web development",
+          "text": "Responsive interfaces using HTML, CSS, JavaScript, PHP and Bootstrap."
+        },
+        {
+          "title": "Database work",
+          "text": "Basic database management and data handling using MySQL."
+        },
+        {
+          "title": "Technical support",
+          "text": "Basic computer troubleshooting and Microsoft Office productivity."
+        }
+      ]
+    },
+    "availability": {
+      "state": "open",
+      "text": "Available for OJT"
+    },
+    "services": {
+      "intro": "I can contribute across the core areas of a small software or IT team.",
+      "items": [
+        {
+          "title": "UI implementation",
+          "description": "Clear, responsive interface design and front-end implementation."
+        },
+        {
+          "title": "Web back ends",
+          "description": "Practical PHP and database-backed application logic."
+        },
+        {
+          "title": "Database support",
+          "description": "Basic MySQL structure, queries and data management."
+        },
+        {
+          "title": "IT support",
+          "description": "Computer troubleshooting and Microsoft Office support."
+        }
+      ]
+    },
+    "contact": {
+      "email": "caingletmitchjohn@gmail.com",
+      "location": "Lagonglong, Misamis Oriental",
+      "intro": "Have an OJT opportunity or a project in mind? Send me a message.",
+      "categories": [
+        "Job opportunity",
+        "Freelance project",
+        "Collaboration",
+        "General inquiry"
+      ]
+    },
+    "social": {
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/cena79286-boop"
+        }
+      ]
+    },
+    "footer": {
+      "tagline": "Information Technology Student · Web Development · IT Support"
+    },
+    "seo": {
+      "title": "John Mitch B. Cainglet — IT Portfolio",
+      "description": "Portfolio of John Mitch B. Cainglet, an Information Technology student specializing in practical web development and IT support.",
+      "keywords": "Information Technology, Web Development, HTML, CSS, JavaScript, PHP, MySQL, OJT",
+      "og_image_id": null,
+      "og_image_url": null
+    },
+    "design": {
+      "default_theme": "system",
+      "accent": "emerald",
+      "animations_enabled": true,
+      "intensity": "medium",
+      "typing_effect": true,
+      "scroll_reveal": true,
+      "scene_3d": true,
+      "tilt_cards": true,
+      "project_layout": "grid"
+    },
+    "sections": {
+      "about": true,
+      "skills": true,
+      "projects": true,
+      "experience": true,
+      "education": true,
+      "certifications": true,
+      "services": true,
+      "resume": true,
+      "contact": true
+    },
+    "resume": {
+      "cv_media_id": null,
+      "cv_url": "/assets/Cainglet-resume.pdf",
+      "cv_download_url": "/assets/Cainglet-resume.pdf"
+    },
+    "chatbot": {
+      "enabled": true,
+      "welcome": "Hi! I'm John's portfolio assistant. Ask me about his skills, projects or how to contact him.",
+      "suggested": [
+        "Who is John Mitch?",
+        "What are his technical skills?",
+        "Which projects has he built?",
+        "What is his educational background?",
+        "How can I contact him?"
+      ],
+      "languages": [
+        "en",
+        "ur",
+        "roman-ur"
+      ],
+      "voice_output_default": false,
+      "daily_limit": 500
+    }
+  },
+  "skills": {
+    "Web Development": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "PHP",
+      "Bootstrap"
+    ],
+    "Database": [
+      "MySQL",
+      "Basic Database Management"
+    ],
+    "Tools": [
+      "Microsoft Word",
+      "Microsoft Excel",
+      "Microsoft PowerPoint"
+    ],
+    "Technical": [
+      "Basic Computer Troubleshooting",
+      "UI Design"
+    ]
+  },
+  "items": {
+    "education": [
+      {
+        "title": "Bachelor of Science in Information Technology",
+        "organization": "Misamis Oriental Institute of Science and Technology",
+        "start": "2026",
+        "end": "2027",
+        "description": "",
+        "url": null
+      },
+      {
+        "title": "Senior High School – TVL Maritime",
+        "organization": "Misamis Oriental Institute of Science and Technology",
+        "start": "2022",
+        "end": "2023",
+        "description": "",
+        "url": null
+      },
+      {
+        "title": "Dampil Elementary School",
+        "organization": "Dampil, Lagonglong, Misamis Oriental",
+        "start": "",
+        "end": "",
+        "description": "",
+        "url": null
+      }
+    ],
+    "certification": [
+      {
+        "title": "Dean’s Lister",
+        "organization": "Misamis Oriental Institute of Science and Technology",
+        "start": "2023",
+        "end": "2026",
+        "description": "Recognized in 1st, 2nd and 3rd year.",
+        "url": null
+      },
+      {
+        "title": "TOPCIT Certificate of Participation",
+        "organization": "Test of Practical Competency in IT",
+        "start": "2025",
+        "end": "2026",
+        "description": "Taken three times.",
+        "url": null
+      }
+    ]
+  },
+  "projects": [
+    {
+      "slug": "social-application",
+      "title": "Social Application",
+      "summary": "A social application interface with a back-end implementation.",
+      "category": "web",
+      "status": "local-build",
+      "tech": [
+        "UI Design",
+        "Web Development",
+        "Back-End"
+      ],
+      "featured": true,
+      "github_url": null,
+      "live_url": null,
+      "image_url": null
+    },
+    {
+      "slug": "inventory-management-system",
+      "title": "Web-Based Inventory Management System",
+      "summary": "A web-based inventory management project covering interface design and back-end coding.",
+      "category": "web",
+      "status": "local-build",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "PHP",
+        "MySQL"
+      ],
+      "featured": true,
+      "github_url": null,
+      "live_url": null,
+      "image_url": null
+    },
+    {
+      "slug": "online-shopping-application",
+      "title": "Online Shopping Application",
+      "summary": "An online shopping interface designed to present products and shopping actions clearly.",
+      "category": "web",
+      "status": "local-build",
+      "tech": [
+        "UI Design",
+        "Web Development"
+      ],
+      "featured": true,
+      "github_url": null,
+      "live_url": null,
+      "image_url": null
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 const BASE = (window.PORTFOLIO_CONFIG?.apiBase || "").replace(/\/$/, "");
+const STATIC_ONLY = window.PORTFOLIO_CONFIG?.staticOnly === true;
 export const API_BASE = BASE;
 export class ApiError extends Error {
   constructor(status, body, network = false) {
@@ -22,6 +23,13 @@ async function request(path, opts = {}) {
 // Live API first. If it is missing (static hosting answers 404), asleep, unreachable or returns something that isn't our JSON,
 // fall back to the snapshot shipped with the site (data/site.json) so the page ALWAYS renders.
 export const getSite = async () => {
+  if (STATIC_ONLY) {
+    const res = await fetch("/data/site.json", { cache: "no-cache" });
+    if (!res.ok) throw new ApiError(res.status, null);
+    const data = await res.json();
+    if (!data?.settings) throw new ApiError(0, null, true);
+    return { data, offline: true };
+  }
   try {
     const data = await request("/public/site");
     if (!data?.settings) throw new ApiError(0, null, true);

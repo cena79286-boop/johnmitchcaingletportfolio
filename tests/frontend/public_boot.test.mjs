@@ -24,9 +24,10 @@ test("public app boots: header, nav, theme toggle, routing and chat widget all w
   for (const k of ["location", "localStorage", "sessionStorage", "addEventListener", "removeEventListener", "scrollTo", "getComputedStyle"]) globalThis[k] = typeof w[k] === "function" ? w[k].bind(w) : w[k];
   Object.defineProperty(globalThis, "scrollY", { get: () => 0, configurable: true }); Object.defineProperty(globalThis, "innerWidth", { value: 1200, configurable: true });
   globalThis.requestAnimationFrame = (f) => setTimeout(() => f(performance.now()), 0); w.Element.prototype.scrollIntoView = function () {};
-  w.PORTFOLIO_CONFIG = globalThis.PORTFOLIO_CONFIG = { apiBase: "" };
+  w.PORTFOLIO_CONFIG = globalThis.PORTFOLIO_CONFIG = { apiBase: "", staticOnly: true };
   const errors = []; globalThis.onerror = (e) => errors.push(e); process.on("unhandledRejection", (e) => errors.push(e));
-  globalThis.fetch = async (url) => { const u = String(url); const body = u.includes("/public/site") ? SITE : u.includes("/public/chat/config") ? CHAT : null; return { ok: !!body, status: body ? 200 : 404, json: async () => body }; };
+  const requests = [];
+  globalThis.fetch = async (url) => { const u = String(url); requests.push(u); const body = u === "/data/site.json" ? SITE : null; return { ok: !!body, status: body ? 200 : 404, json: async () => body }; };
 
   await import("../../public/js/main.js"); await new Promise((r) => setTimeout(r, 450));
   const doc = w.document;
@@ -36,9 +37,10 @@ test("public app boots: header, nav, theme toggle, routing and chat widget all w
   const before = doc.documentElement.getAttribute("data-theme"); doc.querySelector(".theme-toggle").click();
   const after = doc.documentElement.getAttribute("data-theme"); assert.notEqual(before, after); assert.equal(w.localStorage.getItem("pf_theme"), after);
   doc.querySelector(".theme-toggle").click(); assert.equal(doc.documentElement.getAttribute("data-theme"), before);
-  assert.ok(doc.querySelector(".chat-fab"), "chat button present"); doc.querySelector(".chat-fab").click();
-  assert.equal(doc.querySelector(".chat").hidden, false); assert.match(doc.querySelector(".chat").textContent, /Hi, ask me anything/);
-  assert.ok(doc.querySelector(".chat .mini[aria-label='Start voice input']").disabled, "mic disabled (graceful fallback) when speech API missing");
+  assert.equal(doc.querySelector(".chat-fab"), null, "static deployment has no server-backed chatbot");
+  assert.ok(doc.querySelector('#contact a[href="mailto:me@example.com"]'), "contact opens an email instead of posting to a server");
+  assert.ok(!doc.querySelector("#app").textContent.includes("null"), "static shell does not render a null placeholder");
+  assert.deepEqual(requests, ["/data/site.json"], "static deployment loads its snapshot without API calls");
   w.location.hash = "#/projects"; w.dispatchEvent(new w.Event("hashchange")); await new Promise((r) => setTimeout(r, 700));
   assert.ok(doc.querySelector(".projects .pcard"), "projects page rendered"); assert.match(doc.title, /Projects/);
   w.location.hash = "#/project/alpha"; w.dispatchEvent(new w.Event("hashchange")); await new Promise((r) => setTimeout(r, 700));
