@@ -1,0 +1,25 @@
+/* Design tokens: dark + light, 5 accents. Contrast checked against WCAG AA for body text in both themes. */
+:root{
+  --font:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace;
+  --r-sm:10px;--r:16px;--r-lg:24px;--ease:cubic-bezier(.2,.8,.2,1);--dur:.45s;--wrap:1180px;--motion:1;
+  --a1:#39d353;--a2:#087a36;--a3:#a1f2b1;
+}
+:root[data-theme=dark]{
+  color-scheme:dark;--bg:#030805;--bg2:#07110a;--surface:rgba(10,26,15,.72);--surface-solid:#0b170e;--surface-2:rgba(105,220,132,.06);
+  --line:rgba(81,198,112,.2);--text:#e5f3e8;--muted:#9db5a2;--glow:rgba(57,211,83,.26);--shadow:0 20px 50px rgba(0,0,0,.52);--on-accent:#031108;--scene-fog:#030805;
+}
+:root[data-theme=light]{
+  color-scheme:light;--bg:#f2f7f2;--bg2:#e5efe7;--surface:rgba(255,255,255,.78);--surface-solid:#ffffff;--surface-2:rgba(10,60,25,.05);
+  --line:rgba(20,75,35,.16);--text:#102117;--muted:#4b6753;--glow:rgba(8,122,54,.2);--shadow:0 18px 44px rgba(20,60,30,.14);--on-accent:#ffffff;--scene-fog:#f2f7f2;
+  --a1:#087a36;--a2:#145b30;--a3:#4d9d5e;
+}
+:root[data-theme=dark][data-accent=violet]{--a1:#62e879;--a2:#176b37;--glow:rgba(98,232,121,.3)}
+:root[data-theme=dark][data-accent=emerald]{--a1:#39d98a;--a2:#087a36;--glow:rgba(57,217,138,.28)}
+:root[data-theme=dark][data-accent=amber]{--a1:#91e85d;--a2:#1d6e36;--glow:rgba(145,232,93,.28);--on-accent:#07150a}
+:root[data-theme=dark][data-accent=rose]{--a1:#50d878;--a2:#1c713d;--glow:rgba(80,216,120,.3)}
+:root[data-theme=light][data-accent=violet]{--a1:#287a3e;--a2:#145b30}
+:root[data-theme=light][data-accent=emerald]{--a1:#087a36;--a2:#145b30}
+:root[data-theme=light][data-accent=amber]{--a1:#3b8035;--a2:#1c6537}
+:root[data-theme=light][data-accent=rose]{--a1:#287a3e;--a2:#145b30}
+:root[data-intensity=low]{--motion:.5} :root[data-intensity=high]{--motion:1.5}
